@@ -1,0 +1,23 @@
+version: "3.9"
+
+services:
+  api:
+    build: .
+    container_name: mini_crm_api
+    environment:
+      # БД вынесена в том 'dbdata' для сохранности между перезапусками
+      DATABASE_URL: "sqlite:////data/app.db"
+      APP_NAME: "mini-crm-api"
+      ENV: "development"
+      DEBUG: "1"
+      LOG_LEVEL: "INFO"
+      API_PREFIX: "/api/v1"
+      CORS_ORIGINS: "*"
+    ports:
+      - "8000:8000"
+    volumes:
+      - dbdata:/data
+    restart: unless-stopped
+
+volumes:
+  dbdata:
